@@ -1,0 +1,42 @@
+<div class="currency-selector">
+  <div class="selected-currency" (click)="toggleDropdown()">
+    <div class="currency-info">
+      <span
+        *ngIf="selectedCurrency?.name"
+        class="currency-flag"
+        [class]="'currency-flag-' + (selectedCurrency?.name?.toLowerCase() || '')"
+        [attr.title]="selectedCurrency?.name || ''"
+      ></span>
+      <span class="currency-code">{{ selectedCurrency?.name || 'Select' }}</span>
+      <span class="currency-name" *ngIf="selectedCurrency?.full_name">
+        - {{ selectedCurrency?.full_name }}
+      </span>
+    </div>
+    <span class="dropdown-arrow">▼</span>
+  </div>
+
+  <div class="dropdown" *ngIf="isDropdownOpen">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search currency..."
+      [(ngModel)]="searchTerm"
+      (input)="filterCurrencies()"
+    />
+    <div class="currency-list">
+      <div
+        class="currency-item"
+        *ngFor="let currency of filteredCurrencies"
+        (click)="selectCurrency(currency)"
+      >
+        <span
+          class="currency-flag"
+          [class]="'currency-flag-' + (currency.name?.toLowerCase() || '')"
+          [attr.title]="currency.name || ''"
+        ></span>
+        <span class="currency-code">{{ currency.name }}</span>
+        <span class="currency-name" *ngIf="currency.full_name"> - {{ currency.full_name }} </span>
+      </div>
+    </div>
+  </div>
+</div>

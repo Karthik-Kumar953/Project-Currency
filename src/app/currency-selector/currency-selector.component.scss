@@ -1,0 +1,116 @@
+.currency-selector {
+  position: relative;
+  width: 250px;
+
+  .selected-currency {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.3s;
+
+    &:hover {
+      border-color: #007bff;
+    }
+
+    .currency-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .currency-flag {
+        display: inline-block;
+        width: 24px;
+        height: 16px;
+        margin-right: 8px;
+        vertical-align: middle;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        border-radius: 2px;
+      }
+
+      .currency-code {
+        font-weight: 600;
+        color: #333;
+      }
+
+      .currency-name {
+        color: #666;
+        font-size: 0.9rem;
+      }
+    }
+
+    .dropdown-arrow {
+      color: #666;
+      transition: transform 0.3s;
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 300px;
+    overflow: hidden;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    .search-input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-bottom: 1px solid #e0e0e0;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .currency-list {
+      max-height: 250px;
+      overflow-y: auto;
+
+      .currency-item {
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: background 0.3s;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &:hover {
+          background: #f8f9fa;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .currency-flag {
+          display: inline-block;
+          width: 24px;
+          height: 16px;
+          vertical-align: middle;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+          border-radius: 2px;
+        }
+
+        .currency-code {
+          font-weight: 600;
+          color: #333;
+        }
+
+        .currency-name {
+          color: #666;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+}

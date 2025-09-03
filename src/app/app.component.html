@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="card" *ngIf="isDataAvailable">
+    <h1 class="title">{{ title }}</h1>
+
+    <form class="converter-form" (ngSubmit)="onSubmit()" #formExchange>
+      <div class="amount-section">
+        <label for="amount">Amount</label>
+        <input
+          type="number"
+          id="amount"
+          class="amount-input"
+          [(ngModel)]="amount_value"
+          name="amount"
+          (input)="changeAmountValue()"
+          step="0.01"
+          min="0"
+        />
+      </div>
+
+      <div class="currency-section">
+        <div class="currency-group">
+          <label>From</label>
+          <app-currency-selector
+            [currencies]="currencies"
+            [selectedCurrency]="from"
+            (currencySelected)="selectFrom($event)"
+          >
+          </app-currency-selector>
+        </div>
+
+        <button type="button" class="switch-btn" (click)="switchCurrencies()">⇄</button>
+
+        <div class="currency-group">
+          <label>To</label>
+          <app-currency-selector
+            [currencies]="currencies"
+            [selectedCurrency]="to"
+            (currencySelected)="selectTo($event)"
+          >
+          </app-currency-selector>
+        </div>
+      </div>
+
+      <button type="submit" class="convert-btn" #submitBtn>Convert</button>
+    </form>
+
+    <div class="result-section" *ngIf="isResult">
+      <div class="result-amount">
+        <div class="from-amount">{{ resultFrom }}</div>
+        <div class="to-amount">{{ resultTo }}</div>
+      </div>
+      <div class="exchange-info">{{ resultInfo }}</div>
+      <div class="last-update" *ngIf="lastUpdate">Last updated: {{ lastUpdate }}</div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="!isDataAvailable && !failedToLoad">
+    <p>Loading currency data...</p>
+  </div>
+
+  <div class="error" *ngIf="failedToLoad">
+    <p>Failed to load currency data. Please try again later.</p>
+  </div>
+</div>

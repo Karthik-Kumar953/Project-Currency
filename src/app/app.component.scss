@@ -1,0 +1,172 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  // background-color: #007bff; .
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.converter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.amount-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-weight: 600;
+    color: #555;
+  }
+
+  .amount-input {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    transition: border-color 0.3s;
+
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+  }
+}
+
+.currency-section {
+  display: flex;
+  align-items: end;
+  gap: 15px;
+
+  .currency-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-weight: 600;
+      color: #555;
+    }
+  }
+
+  .switch-btn {
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 5px;
+
+    &:hover {
+      background: #007bff;
+      color: white;
+      border-color: #007bff;
+    }
+  }
+}
+
+.convert-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+
+  &:hover {
+    background: #0056b3;
+  }
+}
+
+.result-section {
+  margin-top: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+
+  .result-amount {
+    margin-bottom: 15px;
+
+    .from-amount {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    .to-amount {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #007bff;
+    }
+  }
+
+  .exchange-info {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: #666;
+    white-space: pre-line;
+    margin-bottom: 10px;
+  }
+
+  .last-update {
+    font-size: 0.85rem;
+    color: #888;
+    text-align: right;
+  }
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 40px;
+
+  p {
+    font-size: 1.1rem;
+    color: #666;
+  }
+}
+
+.error p {
+  color: #dc3545;
+}
+
+@media (max-width: 768px) {
+  .currency-section {
+    flex-direction: column;
+    gap: 20px;
+
+    .switch-btn {
+      transform: rotate(90deg);
+      align-self: center;
+    }
+  }
+}
